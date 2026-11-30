@@ -4,9 +4,22 @@ import { authForm, onAuthed, openAuth } from './auth.js';
 
 // ---------------------------------------------------------------- helpers shared with the page
 // Quote-only services that show a short pricing note instead of "Custom quote".
-const QUOTE_NOTE = { 'recurring-commercial': 'Price per visit based on the areas and frequency you choose.' };
+const QUOTE_NOTE = {
+  'recurring-commercial': 'Price per visit based on the areas and frequency you choose.',
+  'window-glass': 'Quote based on the number and size of the windows.',
+};
+// Quote-only services that still advertise a starting price (cents) and a note under it.
+const QUOTE_FROM = {
+  'roof-soft-wash': { cents: 49900, note: 'Quote based on area, height and access.' },
+  'dumpster-area': { cents: 39900, note: 'Based on the size of the area and the grease and dirt buildup.' },
+};
+export const quoteLabel = (s) => (s.slug === 'recurring-commercial' ? t('Request a quote') : t('Get a quote'));
 export function startPrice(s) {
-  if (s.pricing_type === 'quote') return { custom: true, text: QUOTE_NOTE[s.slug] ? t(QUOTE_NOTE[s.slug]) : t('Custom quote') };
+  if (s.pricing_type === 'quote') {
+    const f = QUOTE_FROM[s.slug];
+    if (f) return { custom: true, text: t('From {price}', { price: money(f.cents) }), note: t(f.note) };
+    return { custom: true, text: QUOTE_NOTE[s.slug] ? t(QUOTE_NOTE[s.slug]) : t('Custom quote') };
+  }
   // Pure per-square-foot services (no base fee) are advertised by their rate.
   if (s.pricing_type === 'sqft' && !s.base_cents && s.unit_cents) return { custom: false, perSqft: true, text: t('From {price} per sq ft', { price: money(s.unit_cents) }) };
   const c = s.min_cents || s.base_cents;

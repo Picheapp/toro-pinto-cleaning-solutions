@@ -224,5 +224,8 @@
 "Medical / Clinic": "Médico / Clínica",
 "School / Church": "Escuela / Iglesia",
 "From {price} per sq ft": "Desde {price} por pie cuadrado",
+"Quote based on area, height and access.": "Cotización según el área, la altura y el acceso.",
+"Quote based on the number and size of the windows.": "Cotización según la cantidad y el tamaño de los cristales.",
+"Based on the size of the area and the grease and dirt buildup.": "Según el tamaño del área y la acumulación de grasa y suciedad.",
 "Price per visit based on the areas and frequency you choose.": "Precio por visita según las áreas y la frecuencia que elijas."
 }

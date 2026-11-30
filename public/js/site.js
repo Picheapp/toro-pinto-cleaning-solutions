@@ -1,6 +1,6 @@
 // Public one-page site: hero, trust, services, plans, gallery, reviews, rewards, area, FAQ, footer.
 import { S, t, tl, tlist, html, raw, mount, $, $$, icon, stars, post, money, num, fmtDate, toast, act, form, onLang, openModal, closeAllModals, findSvc, findCat, svcName, LS, phoneHref, waLink, confirmDialog, scrollToEl } from './core.js';
-import { startBooking, startPrice, renderQuoteSection } from './booking.js';
+import { startBooking, startPrice, quoteLabel, renderQuoteSection } from './booking.js';
 import { addToCart } from './shop.js';
 import { openAuth, onAuthed } from './auth.js';
 
@@ -54,8 +54,8 @@ function renderServices() {
   mount('#svc-grid', html`${list.map((s) => { const p = startPrice(s); return html`<article class="card svc">
     <div class="svc-img" style="background-image:url('${s.image}')" role="img" aria-label="${svcName(s)}"><span class="tag">${tl(findCat(s.category_id), 'name')}</span></div>
     <div class="svc-body"><h3>${svcName(s)}</h3><p>${tl(s, 'description')}</p>
-      <div class="price">${p.custom ? p.text : html`${p.text}${s.pricing_type === 'sqft' && !p.perSqft ? html` <small>/ ${t('size-based')}</small>` : ''}`}</div>
-      <div class="svc-actions"><button class="btn btn-ghost btn-sm" data-act="svc-detail" data-id="${s.id}">${t('Details')}</button><button class="btn btn-primary btn-sm" data-act="svc-book" data-id="${s.id}">${p.custom ? t('Get a quote') : t('Book now')}</button></div></div></article>`; })}`);
+      <div class="price">${p.custom ? html`${p.text}${p.note ? html` <small>${p.note}</small>` : ''}` : html`${p.text}${s.pricing_type === 'sqft' && !p.perSqft ? html` <small>/ ${t('size-based')}</small>` : ''}`}</div>
+      <div class="svc-actions"><button class="btn btn-ghost btn-sm" data-act="svc-detail" data-id="${s.id}">${t('Details')}</button><button class="btn btn-primary btn-sm" data-act="svc-book" data-id="${s.id}">${p.custom ? quoteLabel(s) : t('Book now')}</button></div></div></article>`; })}`);
 }
 act('svc-cat', (el) => { V.cat = el.dataset.v; renderServices(); });
 act('svc-book', (el) => { startBooking({ service_id: Number(el.dataset.id) }); });
@@ -66,8 +66,8 @@ act('svc-detail', (el) => {
     <p>${tl(s, 'description')}</p>
     <h4 style="margin:1rem 0 .4rem">${t("What's included")}</h4><ul class="stack" style="list-style:none;padding:0">${tlist(s, 'details').map((d) => html`<li class="row" style="flex-wrap:nowrap;align-items:flex-start">${icon('check')}<span>${d}</span></li>`)}</ul>
     ${addons.length ? html`<h4 style="margin:1rem 0 .4rem">${t('Available add-ons')}</h4><div class="list">${addons.map((a) => html`<div class="li"><span>${tl(a, 'name')}</span><b>+${money(a.price_cents)}</b></div>`)}</div>` : ''}
-    <div class="row between" style="margin-top:1.2rem"><div><div class="price">${p.text}</div><small class="muted">${s.duration_min ? t('About {h} hours', { h: Math.max(1, Math.round(s.duration_min / 60 * 2) / 2) }) : ''}</small></div>
-      <button class="btn btn-primary" data-act="svc-book-close" data-id="${s.id}">${p.custom ? t('Get a quote') : t('Book now')}</button></div>`, { title: svcName(s), size: 'wide' });
+    <div class="row between" style="margin-top:1.2rem"><div><div class="price">${p.text}</div>${p.note ? html`<small class="muted">${p.note}</small><br>` : ''}<small class="muted">${s.duration_min ? t('About {h} hours', { h: Math.max(1, Math.round(s.duration_min / 60 * 2) / 2) }) : ''}</small></div>
+      <button class="btn btn-primary" data-act="svc-book-close" data-id="${s.id}">${p.custom ? quoteLabel(s) : t('Book now')}</button></div>`, { title: svcName(s), size: 'wide' });
   m.el.dataset.svc = s.id;
 });
 act('svc-book-close', (el) => { closeAllModals(); startBooking({ service_id: Number(el.dataset.id) }); });
