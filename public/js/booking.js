@@ -3,8 +3,12 @@ import { S, t, tl, tlist, html, raw, mount, $, $$, icon, api, post, money, num, 
 import { authForm, onAuthed, openAuth } from './auth.js';
 
 // ---------------------------------------------------------------- helpers shared with the page
+// Quote-only services that show a short pricing note instead of "Custom quote".
+const QUOTE_NOTE = { 'recurring-commercial': 'Price per visit based on the areas and frequency you choose.' };
 export function startPrice(s) {
-  if (s.pricing_type === 'quote') return { custom: true, text: t('Custom quote') };
+  if (s.pricing_type === 'quote') return { custom: true, text: QUOTE_NOTE[s.slug] ? t(QUOTE_NOTE[s.slug]) : t('Custom quote') };
+  // Pure per-square-foot services (no base fee) are advertised by their rate.
+  if (s.pricing_type === 'sqft' && !s.base_cents && s.unit_cents) return { custom: false, perSqft: true, text: t('From {price} per sq ft', { price: money(s.unit_cents) }) };
   const c = s.min_cents || s.base_cents;
   return { custom: false, text: t('From {price}', { price: money(c) }) };
 }

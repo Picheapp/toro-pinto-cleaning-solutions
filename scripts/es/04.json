@@ -20,7 +20,7 @@
 "Service areas (towns, one per line)": "Áreas de servicio (pueblos, uno por línea)",
 "Service or product": "Servicio o producto",
 "Services": "Servicios",
-"Services for every property": "Servicios para cada propiedad",
+"Exterior cleaning for every property": "Limpieza exterior para cada propiedad",
 "Services only": "Solo servicios",
 "Services revenue": "Ingresos por servicios",
 "Settings": "Configuración",
@@ -114,7 +114,7 @@
 "Total {total} · Deposit {dep}": "Total {total} · Depósito {dep}",
 "Tracking": "Rastreo",
 "Tracking number": "Número de rastreo",
-"Transparent starting prices. Anything bigger or unusual gets a free custom quote.": "Precios iniciales transparentes. Todo lo más grande o fuera de lo común recibe una cotización personalizada gratis.",
+"Check the starting price of each service. For large projects or special jobs, we prepare a free estimate.": "Consulta el precio inicial de cada servicio. Para proyectos grandes o trabajos especiales, te preparamos un estimado gratis.",
 "Tuesday": "Martes",
 "Type": "Tipo",
 "Unit": "Unidad",
@@ -222,5 +222,7 @@
 "Retail store": "Tienda / Comercio",
 "Warehouse / Industrial": "Almacén / Industrial",
 "Medical / Clinic": "Médico / Clínica",
-"School / Church": "Escuela / Iglesia"
+"School / Church": "Escuela / Iglesia",
+"From {price} per sq ft": "Desde {price} por pie cuadrado",
+"Price per visit based on the areas and frequency you choose.": "Precio por visita según las áreas y la frecuencia que elijas."
 }

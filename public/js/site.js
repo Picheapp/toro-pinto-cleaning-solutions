@@ -54,7 +54,7 @@ function renderServices() {
   mount('#svc-grid', html`${list.map((s) => { const p = startPrice(s); return html`<article class="card svc">
     <div class="svc-img" style="background-image:url('${s.image}')" role="img" aria-label="${svcName(s)}"><span class="tag">${tl(findCat(s.category_id), 'name')}</span></div>
     <div class="svc-body"><h3>${svcName(s)}</h3><p>${tl(s, 'description')}</p>
-      <div class="price">${p.custom ? p.text : html`${p.text}${s.pricing_type === 'sqft' ? html` <small>/ ${t('size-based')}</small>` : ''}`}</div>
+      <div class="price">${p.custom ? p.text : html`${p.text}${s.pricing_type === 'sqft' && !p.perSqft ? html` <small>/ ${t('size-based')}</small>` : ''}`}</div>
       <div class="svc-actions"><button class="btn btn-ghost btn-sm" data-act="svc-detail" data-id="${s.id}">${t('Details')}</button><button class="btn btn-primary btn-sm" data-act="svc-book" data-id="${s.id}">${p.custom ? t('Get a quote') : t('Book now')}</button></div></div></article>`; })}`);
 }
 act('svc-cat', (el) => { V.cat = el.dataset.v; renderServices(); });
