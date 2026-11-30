@@ -14,7 +14,7 @@ export const ES = {
   "{pct}% off every service. Next billing {d}.": "{pct}% de descuento en cada servicio. Próximo cobro {d}.",
   "{plan} member ({pct}% off)": "Miembro {plan} ({pct}% de descuento)",
   "6 months": "6 meses",
-  "A Cleaner Space. A Better Life.": "Un Espacio Más Limpio. Una Vida Mejor.",
+  "Let the Cleanliness of Your Property Shine from the Sidewalk.": "Que Brille la Limpieza de Tu Propiedad desde la Acera.",
   "A confirmation was sent to your email.": "Enviamos una confirmación a tu correo electrónico.",
   "About {h} hours": "Aprox. {h} horas",
   "About us": "Sobre nosotros",

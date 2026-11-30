@@ -25,7 +25,7 @@ act('promo-x', () => { const p = (S.boot.promos || [])[0]; if (p) LS.set('tp_pro
 
 function renderHero() {
   const site = S.settings.site;
-  $('#hero-title').textContent = tl(site, 'hero_title') || t('A Cleaner Space. A Better Life.');
+  $('#hero-title').textContent = tl(site, 'hero_title') || t('Let the Cleanliness of Your Property Shine from the Sidewalk.');
   $('#hero-sub').textContent = tl(site, 'hero_sub');
   const sel = $('#hero-service'); const cur = sel.value;
   mount(sel, html`${S.cat.categories.map((c) => html`<optgroup label="${tl(c, 'name')}">${S.cat.services.filter((s) => s.category_id === c.id).map((s) => html`<option value="${s.id}">${svcName(s)}</option>`)}</optgroup>`)}`);
