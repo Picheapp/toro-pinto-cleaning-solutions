@@ -62,6 +62,14 @@ button{cursor:pointer;background:none;border:0}
 .seg-full{display:flex;width:100%}.seg-full button{flex:1;min-height:42px;font-size:.92rem}
 .glass .seg{background:rgba(255,255,255,.18)}.glass .seg button{color:#fff}.glass .seg button.on{background:#fff;color:var(--navy)}
 .hide-sm{display:none}
+/* Header: keep the phone number on one line and push language/sign-in to the far right */
+.links a{white-space:nowrap}
+.nav-actions{flex-shrink:0}
+#nav-phone{white-space:nowrap;flex-shrink:0}
+@media(min-width:900px){.links{gap:clamp(.7rem,1.5vw,1.4rem);margin-left:auto;margin-right:auto}.nav-actions{margin-left:0;gap:.6rem}}
+.brand{flex-shrink:0}.brand span{white-space:nowrap}
+@media(min-width:900px) and (max-width:1049px){.brand span{display:none}.links{gap:.55rem}.links a{font-size:.8rem}.nav-in{gap:.5rem}.nav-actions{gap:.35rem}#nav-phone{padding-inline:.65rem}}
+@media(min-width:900px) and (max-width:1199px){.links a{font-size:.86rem}.brand small{display:none}#nav-account span{display:none}#nav-account{padding-inline:.7rem}}
 @media(min-width:900px){.links{display:flex}.nav-actions{margin-left:1rem}.hide-sm{display:inline-flex}body{padding-bottom:0}.tabbar{display:none!important}}
 
 /* hero */
