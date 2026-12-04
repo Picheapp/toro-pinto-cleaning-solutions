@@ -135,7 +135,7 @@ act('pay-inv', async (el) => {
 
 // ---------------------------------------------------------------- orders
 function orders(d) {
-  return html`<div class="pg-h"><h2>${t('Orders')}</h2><button class="btn btn-primary btn-sm" data-act="acct-shop">${t('Shop products')}</button></div>
+  return html`<div class="pg-h"><h2>${t('Orders')}</h2></div>
     ${d.orders.length ? d.orders.map((o) => html`<article class="job" style="cursor:default"><div class="row between"><b>${o.code}</b>${orderBadge(o.status)}</div>
       <div class="muted tiny">${fmtDate(o.created_at)} · ${o.fulfillment === 'ship' ? t('Shipping') : t('Local pickup')}</div>
       <div class="list">${o.items.map((x) => html`<div class="li"><span>${x.qty} × ${prodLabel(x)}</span><b>${money(x.unit_cents * x.qty)}</b></div>`)}</div>
