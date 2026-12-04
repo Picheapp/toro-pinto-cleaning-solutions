@@ -69,7 +69,9 @@ button{cursor:pointer;background:none;border:0}
 @media(min-width:900px){.links{gap:clamp(.7rem,1.5vw,1.4rem);margin-left:auto;margin-right:auto}.nav-actions{margin-left:0;gap:.6rem}}
 .brand{flex-shrink:0}.brand span{white-space:nowrap}
 @media(min-width:900px) and (max-width:1049px){.brand span{display:none}.links{gap:.55rem}.links a{font-size:.8rem}.nav-in{gap:.5rem}.nav-actions{gap:.35rem}#nav-phone{padding-inline:.65rem}}
-@media(min-width:900px) and (max-width:1199px){.links a{font-size:.86rem}.brand small{display:none}#nav-account span{display:none}#nav-account{padding-inline:.7rem}}
+@media(min-width:900px) and (max-width:1439px){.links a{font-size:.86rem}.brand small{display:none}}
+@media(min-width:900px) and (max-width:1299px){#nav-account span{display:none}#nav-account{padding-inline:.7rem}}
+@media(min-width:1200px) and (max-width:1439px){.links{gap:clamp(.6rem,1.1vw,1rem)}.nav-actions{gap:.45rem}.nav-in{gap:.8rem}}
 @media(min-width:900px){.links{display:flex}.nav-actions{margin-left:1rem}.hide-sm{display:inline-flex}body{padding-bottom:0}.tabbar{display:none!important}}
 
 /* hero */
